@@ -1,0 +1,17 @@
+{
+  "name": "stock-profit-monitor-skill",
+  "displayName": "买方个股盈利监控台 & 温润墨绿 UI 套件",
+  "version": "2.3.0",
+  "description": "个人买方视角的个股盈利、现金流、治理与筹码监控台构建规范（stock-profit-monitor v2.3），附带独立可复用的温润纸感深墨绿宽幅工作台 UI 设计语言（jiayou-ui-design v1.0）。",
+  "author": {
+    "name": "hyfg1024-dot",
+    "url": "https://github.com/hyfg1024-dot"
+  },
+  "homepage": "https://github.com/hyfg1024-dot/stock-profit-monitor-skill",
+  "repository": "https://github.com/hyfg1024-dot/stock-profit-monitor-skill",
+  "suggestedPrompts": [
+    "用 stock-profit-monitor 为 600519（贵州茅台）搭建一套个人买方个股盈利与估值监控台",
+    "用 stock-profit-monitor 重塑我现有的股票跟踪程序，补齐快慢双通道行情与治理/筹码专版",
+    "用 jiayou-ui-design 统一我这个 Web 看板的温润纸感深墨绿宽幅版面风格"
+  ]
+}
