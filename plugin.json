@@ -1,17 +1,19 @@
 {
   "name": "stock-profit-monitor-skill",
-  "displayName": "买方个股盈利监控台 & 温润墨绿 UI 套件",
-  "version": "2.3.0",
-  "description": "个人买方视角的个股盈利、现金流、治理与筹码监控台构建规范（stock-profit-monitor v2.3），附带独立可复用的温润纸感深墨绿宽幅工作台 UI 设计语言（jiayou-ui-design v1.0）。",
+  "displayName": "买方个股盈利监控台（A·港·日·美四市场物理深度与实战闭环版 v2.8） & 温润墨绿 UI 套件",
+  "version": "2.8.0",
+  "description": "个人买方视角的 A 股、港股、日股（TSE Prime）与美股（NASDAQ/NYSE/标普500）盈利、现金流、治理与筹码监控台构建规范（stock-profit-monitor v2.8：打通美股 SEC EDGAR 免Key官方 JSON/XBRL 与 Form 4 XML T+2 内部人解析、SEC 15c3-3 客户隔离金剥离、美东夏冬令时守护，融合反乐观七大铁律、二级物理/费率稀释模型、沙盘5x放大镜、倒推隐含成长倍数与5年分位、5x5敏感性与黑天鹅压力测试、不可变预测快照与季报零残差复盘、服务端隐私硬剥离的个人实盘双轨账本），附带温润纸感深墨绿宽幅 UI 设计语言（jiayou-ui-design v1.1）。",
   "author": {
-    "name": "hyfg1024-dot",
-    "url": "https://github.com/hyfg1024-dot"
+    "name": "zhizhongxiaonus-sketch (extended from hyfg1024-dot)",
+    "url": "https://github.com/zhizhongxiaonus-sketch"
   },
-  "homepage": "https://github.com/hyfg1024-dot/stock-profit-monitor-skill",
-  "repository": "https://github.com/hyfg1024-dot/stock-profit-monitor-skill",
+  "homepage": "https://github.com/zhizhongxiaonus-sketch/stock-profit-monitor-skill",
+  "repository": "https://github.com/zhizhongxiaonus-sketch/stock-profit-monitor-skill",
   "suggestedPrompts": [
-    "用 stock-profit-monitor 为 600519（贵州茅台）搭建一套个人买方个股盈利与估值监控台",
-    "用 stock-profit-monitor 重塑我现有的股票跟踪程序，补齐快慢双通道行情与治理/筹码专版",
+    "用 stock-profit-monitor 为 HOOD（Robinhood）搭建美股买方监控台，穿透客户隔离金、SEC Form 4内部人买卖、倒推隐含PS与季报零残差复盘",
+    "用 stock-profit-monitor 为 603871.SH（嘉友国际）搭建A股买方监控台，融合二级物理运量、倒推非洲隐含PE、附注排雷与冻结预测复盘",
+    "用 stock-profit-monitor 为 6479.T（美蓓亚三美）搭建日股买方监控台，穿透金融评估益与三情景错杀赔率",
+    "用 stock-profit-monitor 为 02498.HK（速腾聚创）搭建港股买方监控台，严苛审计隐含ASP、烧钱折算与禾赛对决",
     "用 jiayou-ui-design 统一我这个 Web 看板的温润纸感深墨绿宽幅版面风格"
   ]
 }

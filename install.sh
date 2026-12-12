@@ -44,25 +44,33 @@ done
 copy_skills_to() {
   local dest="$1"
   mkdir -p "$dest"
+  if [[ -f "$SCRIPT_DIR/CHANGELOG.md" ]]; then
+    mkdir -p "$SCRIPT_DIR/skills/stock-profit-monitor/references"
+    cp "$SCRIPT_DIR/CHANGELOG.md" "$SCRIPT_DIR/skills/stock-profit-monitor/references/CHANGELOG.md"
+  fi
   rm -rf "$dest/stock-profit-monitor" "$dest/jiayou-ui-design"
   cp -R "$SCRIPT_DIR/skills/stock-profit-monitor" "$dest/stock-profit-monitor"
   cp -R "$SCRIPT_DIR/skills/jiayou-ui-design" "$dest/jiayou-ui-design"
-  echo "✅ 已将 stock-profit-monitor 与 jiayou-ui-design 安装到: $dest"
+  echo "✅ 已将 stock-profit-monitor（含永久升级日志 CHANGELOG.md）与 jiayou-ui-design 安装到: $dest"
 }
 
 case "$TARGET" in
   antigravity-plugin)
     DEST="${HOME}/.gemini/config/plugins/stock-profit-monitor-skill"
     mkdir -p "$(dirname "$DEST")"
+    if [[ -f "$SCRIPT_DIR/CHANGELOG.md" ]]; then
+      mkdir -p "$SCRIPT_DIR/skills/stock-profit-monitor/references"
+      cp "$SCRIPT_DIR/CHANGELOG.md" "$SCRIPT_DIR/skills/stock-profit-monitor/references/CHANGELOG.md"
+    fi
     if [[ "$SCRIPT_DIR" == "$DEST" ]]; then
       echo "✅ 仓库已在插件目录中就绪: $DEST"
       exit 0
     fi
     rm -rf "$DEST"
     mkdir -p "$DEST"
-    cp "$SCRIPT_DIR/plugin.json" "$SCRIPT_DIR/README.md" "$SCRIPT_DIR/LICENSE" "$DEST/"
+    cp "$SCRIPT_DIR/plugin.json" "$SCRIPT_DIR/README.md" "$SCRIPT_DIR/CHANGELOG.md" "$SCRIPT_DIR/LICENSE" "$DEST/"
     cp -R "$SCRIPT_DIR/skills" "$DEST/skills"
-    echo "✅ 已作为 Antigravity 原生插件安装到: $DEST"
+    echo "✅ 已作为 Antigravity 原生插件安装到: ${DEST}（已同步永久升级日志 CHANGELOG.md）"
     echo "💡 提示：无需重启，下一轮对话中直接说「用 stock-profit-monitor ...」或「用 jiayou-ui-design ...」即可激活。"
     ;;
   antigravity-skills)

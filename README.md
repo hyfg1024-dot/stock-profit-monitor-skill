@@ -1,8 +1,10 @@
-# 📈 买方个股盈利监控台 & 温润墨绿 UI 套件（AI Agent Skill / Plugin）
+# 📈 买方个股盈利监控台（A股 · 港股 · 日股 · 美股四市场物理深度与实战闭环版 v2.8） & 温润墨绿 UI 套件
 
-一套经过多只 A 股实战打磨的 **AI 编程助手技能套件**（兼容 **Antigravity 原生插件**，同时支持 **Claude Code / Cursor / Codex** 等支持 `SKILL.md` 标准的工具）。
+一套经过 **A 股、港股（HKEX）、日股（东京证券交易所 TSE Prime）与美股（NASDAQ / NYSE / 标普500）** 实战打磨的 AI 编程助手技能套件，兼容 **Antigravity 原生插件**，同时支持 **Claude Code / Cursor / Codex** 等支持 `SKILL.md` 标准的工具。
 
-安装后，只需对你的 AI 编程助手说一句话，就能从零搭建（或重塑）一套服务**未来 1–2 年个人买方投资决策**的本地个股监控系统，彻底告别“满屏 UNKNOWN、行情滞后、排版像碎豆腐块”的半成品看板。
+> 本仓库基于 [hyfg1024-dot/stock-profit-monitor-skill](https://github.com/hyfg1024-dot/stock-profit-monitor-skill)（MIT License，原 A 股 `v2.3`）深度扩展至 **A 股 + 港股 + 日股 + 美股四市场全覆盖、多股统一工作台、反乐观三情景穿透审计与产业物理深度实战闭环体系（`v2.8`）**。
+
+安装后，只需对你的 AI 编程助手说一句话，就能为任意 **A 股（如 `603871.SH` 嘉友国际）、港股（如 `02498.HK` 速腾聚创）、日股（如 `6479.T` 美蓓亚三美）或美股（如 `HOOD` Robinhood）** 从零搭建或合并整合一套服务**未来 1–2 年个人买方投资决策**的本地监控驾驶舱，彻底告别“满屏 UNKNOWN、跨币种错位、行情滞后、排版杂乱”的半成品看板。
 
 ---
 
@@ -10,104 +12,84 @@
 
 | 技能名称 | 定位 | 适用场景 |
 | :--- | :--- | :--- |
-| **`stock-profit-monitor`**（v2.3） | **买方个股盈利、现金流、治理与筹码监控台构建规范** | 从零搭建或重构任意 A 股 / 港股 / 美股的个人盈利与估值跟踪程序 |
-| **`jiayou-ui-design`**（v1.0） | **温润纸感 × 深墨绿 × 1680px 宽幅工作台 UI 设计语言** | **不限于股票！** 适用于任意 Web 看板、监控台、研究工具或管理后台的 1:1 统一视觉与版面规范 |
-
-> 两个技能已打包在同一个仓库中，既可以联动使用，也可以在非股票项目里**单独呼出 `jiayou-ui-design`** 来统一前端视觉。
+| **`stock-profit-monitor`**（`v2.8`） | **A 股 · 港股 · 日股 · 美股买方盈利、物理深度、反乐观审计与复盘闭环规范** | 从零搭建、审计或合并四市场个股（内置隐含ASP/费率二级穿透、倒推隐含成长PE+5年分位、贴现SOTP+5×5/黑天鹅矩阵、冻结预测零残差复盘与宿敌对决） |
+| **`jiayou-ui-design`**（`v1.1`） | **温润纸感 × 深墨绿 × `1680px` 宽幅工作台 UI 设计语言** | **不限于股票！** 适用于任意 Web 看板、监控台、数据分析台或管理后台的 1:1 统一视觉、防撞侧栏切换舱与深色 SVG 沙盘规范 |
 
 ---
 
-## 🎯 核心特性一览
+## 🎯 v2.8 四市场（A 股 · 港股 · 日股 · 美股）1:1 对等与反乐观物理穿透矩阵
 
-### 1. `stock-profit-monitor`（买方监控台规范）
-- **第 0 步：行业专属买方商业建模**：内置资源/跨境物流、商业地产/收租公用、周期制造/化工、消费品牌/订单科技 **4 大行业可变插槽**，避免跨行业生搬硬套指标。
-- **「6 + 1」专版专用买方驾驶舱**：
-  1. `股票总览`（10 秒扫盘 Hero 卡 + 双引擎 + 财务红线 + 公告雷达）
-  2. `业绩与估值`（未来 1–2 年 SOTP/分部估值沙盘 + 自由现金流拆解）
-  3. `景气与沙盘`（深色原生 SVG 可交互业务作战沙盘 + 单体经济模型）
-  4. `❖ 治理结构`（创始人利益绑定比、高管内阁矩阵、上交所 T+2 高管增减持通道）
-  5. `◎ 筹码结构`（四大阵营分层、股东户数趋势、日度两融与大宗交易雷达、公募跨股重仓透视）
-  6. `公告与简报`（官方中文公告直链 + 晨报归档）
-  7. `⚙ 后台工具`（把低频审核、证据档案、抓取源与备份全部收纳到底部，主视野零红点焦虑）
-- **零依赖快慢双通道实时行情（国内直连极稳）**：纯 Python 标准库 `urllib`，快通道 `<0.5s` 每 2 分钟刷新腾讯实时股价与新浪期货/汇率，慢通道定期刷新东财 F10、两融、大宗、公募与公告，并与单元测试 100% 离线隔离。
-- **防幻觉双源验真 & 局域网免登录只读分享**：核心数字附官方 PDF/F10 验真链接；内置 RFC1918 私网只读访客模式（未登录 `POST` 写请求后端硬拦截 `401`）。
+- **v2.8 买方穿透七大铁律**：① 季报反推真实隐含 ASP/费率 + 一线二级物理/结构稀释弹性；② 损益表二次剥离 FVTPL/RVI 浮盈与汇兑 + 附注级超期预付、明股实债、SEC `15c3-3` 客户隔离金与 Non-GAAP 剔除信贷坏账排雷；③ 远期 SOTP 贴现 + 总部/SBC 加权等倍扣减 + 动态净现金双扣减 + **倒推隐含成长倍数与 5 年 PE/P·S/股息分位**；④ `Bear / Audited Base / Bull` 三情景概率加权 + **`5×5` 敏感性与黑天鹅压力测试**；⑤「合理折价 vs 真实错杀」定量归因 + 头号宿敌对决 + 可证伪逻辑验真卡；⑥ **不可变盈利预测冻结快照 & 季报零残差复盘闭环**；⑦ 组合角色定性、服务端隐私硬剥离的管理员实盘双轨账本与 3 条一票否决清仓红线。
 
-### 2. `jiayou-ui-design`（独立通用 UI 设计语言）
-- **温润宣纸底（`#f5f4ee`）× 深墨绿主调（`#183b32`）× 鎏金色点缀（`#b58a45`）**，彻底拒绝荧光红绿和刺眼纯白。
-- **1680px 宽幅对称画布**：230px/250px 侧栏 + 76px 顶栏 + 4 层规整布局（引导条 → 深墨绿 Hero 卡 → 2×2 对称大面板），附带完整零依赖 [design-tokens-and-css.css](./skills/jiayou-ui-design/references/design-tokens-and-css.css)。
+| 买方研究模块 | A 股（沪深北） | 港股（HKEX / 港股通） | 日股（TSE Prime / 日经225） | 美股（NASDAQ / NYSE / 标普500） |
+| :--- | :--- | :--- | :--- | :--- |
+| **实时行情与 60 日 K 线** | 腾讯报价（`[46]` PB / `[67][68]` 52W / `[72]` 股本）+ 大宗期货 + `fqkline` | 腾讯报价（`[58]` PB / `[69]` 股本）+ `fqkline` | 东财东证专线（`176.XXXX`）批量报价 + `250日/60日` 日线 | 腾讯美股报价（`[51]` PB / `[62][63]` 总股本·流通盘 / `[67]` 盘前盘后）+ `BTC`现货 + `usfqkline`（`.OQ/.N`） |
+| **跨币种汇率桥接** | 原币 `CNY` + 境外高占比接入 `USD/CNY` 与 OCI | `HKD/CNY` & `USD/CNY` 实时折算防错位 | `100JPY/CNY` & `USD/JPY` 对比预算汇率 | 原币 `USD` 实时桥接 `USD/CNY`（支持顶栏 `$M / $亿 / ¥亿` 动态切换） |
+| **股本与会计制式** | 总股本 & 差异化分红基数；CAS 附注排雷 | 扣除《月报表》库存股；Non-IFRS 穿透 | **`3月期`财年**标注；扣除自己株式；IFRS 商誉体检 | `10-Q/10-K` `Class A+B` 稀释股本 + 可转债 `Capped Call`；剥离 `15c3-3` 客户隔离金与 Non-GAAP 剔除坏账 |
+| **官方一手披露直链** | 东财公告 PDF（`pdf.dfcfw.com` + `SHA-256`） | **港交所披露易（`hkexnews.hk`）**官方 PDF | **东京证交所 TDnet** 日英双语官方 PDF | **美国证监会 SEC EDGAR** 免Key官方 JSON/XBRL（`10-K/10-Q/8-K/DEF 14A`）+ 本机 `SHA-256` PDF |
+| **`❖ 治理结构` 专版** | 实控人减持锚、回购非注销、超期预付暗哨、T+2 变动 | WVR 核查、回购 vs SBC、**14A 章关联暗哨**、SDI | 并购纪律、**总还原 vs 役员报酬**、**政策保有株卖出し** | **Dual-Class `10x` 表决权**、联创 `10b5-1` 减持 vs **独董 `Form 4 Code P` 现金抄底**、回购净缩股与国会监管法案 |
+| **`◎ 筹码结构` 专版** | 股东户数 `gdrs`、日度两融、大宗交易、北向与公募 | 开曼信托去重、**港股通南向**、日度沽空、公募重仓 | 四阵营、**东证周度信用買残・売残**、**JPX 空头 `>0.5%`** | **标普500三巨头被动锁仓**、**FINRA 法定双周卖空残高与回补天数**、`13F/13G` 十大股东与 `ARKF/IAI` ETF 同配 |
+| **交易时段自动守护** | `09:15–11:35` / `12:55–15:05` | `09:00–12:05` / `13:00–16:15` | 北京时间 `08:00–10:35` / `11:30–14:35` | **`America/New_York` `09:25–16:10 ET`**（自动夏冬令时 + 周六凌晨北京时间防休市误判） |
 
 ---
 
-## 🚀 30 秒快速安装
+## 🏗 多市场统一工作台（Multi-Stock Hub）标准架构
 
-### 方式 A：Antigravity 用户（推荐，原生插件一键安装）
-
-直接运行一条命令克隆到全局插件目录，**无需重启，下一轮对话自动生效**，且可在 Antigravity 设置页面一键启用/禁用：
-
-```bash
-git clone https://github.com/hyfg1024-dot/stock-profit-monitor-skill.git \
-  ~/.gemini/config/plugins/stock-profit-monitor-skill
-```
-
-后续同步作者更新只需一行：
-
-```bash
-git -C ~/.gemini/config/plugins/stock-profit-monitor-skill pull
-```
-
----
-
-### 方式 B：一键安装脚本（自动适配 Antigravity / Claude Code / Cursor / Codex）
-
-```bash
-git clone https://github.com/hyfg1024-dot/stock-profit-monitor-skill.git
-cd stock-profit-monitor-skill
-
-# 安装为 Antigravity 全局插件（默认）
-./install.sh
-
-# 或者安装到其他 AI 编程工具：
-./install.sh --target claude      # 安装到 ~/.claude/skills/
-./install.sh --target codex       # 安装到 ~/.codex/skills/
-./install.sh --target workspace /path/to/your-project  # 安装到指定项目的 .agents/skills/
-```
-
----
-
-## 💬 开箱即用提示词示例
-
-安装完成后，打开你的 AI 编程助手，直接复制下面任意一句开始试用：
-
-1. **新建一支股票的买方盈利监控台**
-   > 请使用 `stock-profit-monitor` 技能，在当前目录为 **600519（贵州茅台）** 搭建一套个人买方盈利、现金流与估值监控台，带实时行情和交互沙盘。
-
-2. **重塑/升级你已有的股票程序**
-   > 请严格按照 `stock-profit-monitor` 技能重塑当前项目的股票监控台，补齐快慢双通道实时股价刷新、`❖ 治理结构` 与 `◎ 筹码结构` 专版，并统一为 `jiayou-ui-design` 的 1680px 宽幅版面。
-
-3. **在非股票项目里单独复用 UI 风格**
-   > 请启用 `jiayou-ui-design` 技能，帮我把这个项目管理看板重构为温润纸感深墨绿宽幅工作台风格，保持 2×2 对称大面板和等宽数字排版。
-
----
-
-## 📁 仓库结构
+当在同一看板中同时研究跨市场多支个股时，本规范采用**单端口原生 SPA 共享网关 + 同市场 `<slug>` 防碰撞模块 + 分标的物理隔离仓**设计（严禁 `<iframe>` 拼装导致内外排雷割裂）：
 
 ```text
-stock-profit-monitor-skill/
-├── plugin.json                                     # Antigravity 原生插件清单
-├── install.sh                                      # 多端一键安装脚本
-├── README.md                                       # 使用说明
-├── LICENSE                                         # MIT 开源协议
-└── skills/
-    ├── stock-profit-monitor/
-    │   ├── SKILL.md                                # 买方个股监控台总纲（v2.3）
-    │   └── references/architecture-recipes.md      # 零依赖行情接口、双通道、局域网只读代码配方
-    └── jiayou-ui-design/
-        ├── SKILL.md                                # 温润纸感深墨绿 UI 设计规范（v1.0）
-        └── references/design-tokens-and-css.css    # 零依赖完整基础 CSS 样式骨架
+data/
+  hub_auth.sqlite3               # 全局共享管理员登录、CSRF 与局域网免登录只读安全开关
+  stocks/
+    02498.HK/                    # 港股独立数据仓（SQLite底稿、行情缓存、历史快照、披露易PDF）
+    6479.T/                      # 日股独立数据仓（SQLite底稿、行情缓存、历史快照、TDnet PDF）
+    603871.SH/                   # A股独立数据仓（SQLite底稿、冻结预测复盘、行情缓存、上交所PDF）
+    HOOD/                        # 美股独立数据仓（SQLite底稿、零残差预测复盘、SEC EDGAR与Form 4缓存、10-K/10-Q PDF）
+```
+
+- **零第三方依赖**：后端纯 Python 标准库（`http.server` / `sqlite3` / `urllib.request` / `Decimal`，兼容 macOS 系统签名 `/usr/bin/python3` Python 3.9+），前端纯原生 HTML/CSS/JS + 深色原生 SVG 作战沙盘（支持地理走廊与 `5×` 战术放大镜）。
+- **局域网免登录只读与隐私硬隔离**：支持 `--host 0.0.0.0` 同局域网手机/平板免密只读看盘，后端对一切未登录 `POST` 写接口硬拦截返回 `401`，并自动隐藏个人实盘持仓账本与敏感审计日志。
+
+---
+
+## 🚀 一键安装
+
+```bash
+git clone https://github.com/zhizhongxiaonus-sketch/stock-profit-monitor-skill.git
+cd stock-profit-monitor-skill
+
+# 1. 安装为 Antigravity 全局原生插件（默认，推荐）
+./install.sh
+
+# 2. 或安装到指定项目工作区的 .agents/skills/
+./install.sh --target workspace /path/to/your-project
+
+# 3. 也支持安装到 Claude Code / Codex / Antigravity 独立技能目录
+./install.sh --target claude
+./install.sh --target codex
+./install.sh --target antigravity-skills
 ```
 
 ---
 
-## 📄 许可协议
+## 💬 激活示例提示词
 
-本项目采用 [MIT License](./LICENSE) 开源，欢迎自由使用、修改与分享。
+- 「用 `stock-profit-monitor` 为 `HOOD`（Robinhood）搭建美股买方监控台，穿透 SEC 15c3-3 客户隔离金、Form 4 内部人买卖、倒推隐含 PS 与季报零残差复盘，并整合进现有多市场工作台」
+- 「用 `stock-profit-monitor` 为 `603871.SH`（嘉友国际）搭建 A 股买方盈利、物理运量、倒推隐含 PE 与冻结预测复盘监控台，并整合进现有多市场工作台」
+- 「用 `stock-profit-monitor` 为 `6479.T`（美蓓亚三美）搭建日股买方盈利、现金流、治理与筹码监控台，并整合进现有多市场工作台」
+- 「用 `stock-profit-monitor` 为 `02498.HK`（速腾聚创）搭建一套港股买方盈利与筹码监控台」
+- 「用 `jiayou-ui-design` 统一我这个 Web 看板的温润纸感深墨绿宽幅版面风格」
+
+---
+
+## 📜 永久升级日志（Append-Only）
+
+每次迭代的触发背景、新增铁律、标杆校准对照与工程避坑均永久追加保存，绝不覆盖历史版本：
+- 完整演进档案：[CHANGELOG.md](./CHANGELOG.md)（同时镜像同步至 [skills/stock-profit-monitor/references/CHANGELOG.md](./skills/stock-profit-monitor/references/CHANGELOG.md)）
+
+---
+
+## 🙏 致谢与开源协议
+
+- 上游原项目：[hyfg1024-dot/stock-profit-monitor-skill](https://github.com/hyfg1024-dot/stock-profit-monitor-skill)
+- 开源协议：[MIT License](./LICENSE)
