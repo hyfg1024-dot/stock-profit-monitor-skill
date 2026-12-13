@@ -178,3 +178,23 @@ data/
 ## 4. macOS `LaunchAgent` 部署避坑铁律（Desktop 目录 TCC 权限）
 - 若工作目录位于 `~/Desktop/...`，macOS `launchd` 直接执行未 Apple 系统签名的第三方二进制（如 `~/.local/bin/python3` uv Python）会触发 TCC 静默挂起。
 - **标准解法**：`LaunchAgent` 调用 `/bin/zsh run-server.zsh` 守护脚本，默认优先使用 Apple 系统签名 `/usr/bin/python3`（注意保持代码兼容 Python 3.9：`from __future__ import annotations`，避免运行期 `match/case` 或 `isinstance(x, a | b)`），并用 `/usr/bin/python3 -m unittest` 双重校验单测通过！
+
+---
+
+## 9. 四维市场舆情、卖方研报一致预期与单对象容错隔离配方（`v2.9.0`）
+
+针对传统大券商自有 App 留言区封闭于私有客户端且水帖居多的现实边界，采用**零登录公开 Web 接口 + 过滤水帖 + 人工深度专栏投喂**组合拳（严禁破解滑块/验证码，且社区讨论绝不混入 SQLite 财报事实库）：
+
+1. **头部券商卖方研报与一致预期直连（东方财富研报中心，纯 JSON 免 Key）**
+   - URL：`https://reportapi.eastmoney.com/report/list?industryCode=*&pageSize=15&industry=*&rating=&ratingChange=&beginTime=2025-01-01&endTime=2027-12-31&pageNo=1&fields=&qType=0&orgCode=&code={stock_code}&rcode=`（请求头 `Referer: https://data.eastmoney.com/`）
+   - 核心字段：`publishDate`、`orgSName`（券商名）、`emRatingName`（评级）、`title`、`researcher`、`predictThisYearEps`、`predictNextYearEps`、`predictNextTwoYearEps`、`infoCode`（原文直链 `https://data.eastmoney.com/report/zw_stock.jshtml?infocode={infoCode}`）。
+   - 按“当年每家券商仅取最新一篇”去重求平均 `EPS × 总股本`，即得客观**卖方一致归母净利预期**，直接与买方反乐观模型对比预期差。
+2. **东财股吧近 7 日散户拥挤度温度计与实质热议过滤（公开免登录）**
+   - URL：`https://guba.eastmoney.com/list,{stock_code},f.html`（请求头 `Referer: https://guba.eastmoney.com/`），正则提取内嵌 JSON `var article_list = ({.*?});` 的 `re` 列表（单页 80 条）。
+   - **去噪规则**：剔除 `post_type == 1` 或作者含 `资讯` 的系统机器人帖；将 `<9` 字或含 `主力/洗盘/狗庄/垃圾股/涨停/跌停/拉升/出货/砸盘` 的纯情绪水帖标记为 `is_noise`。
+   - **拥挤度温度计（反人性信号）**：统计近 7 日真实散户帖数、日均发帖量与均帖阅读量——日均 `<10` 且均阅 `<450` 为 **`L1 清冷潜伏期`**，`10–25` 为 **`L2 温和关注`**，`>=25` 或均阅 `>=1200` 为 **`L3 沸腾过热警报`**；实质讨论按 `comments * 15 + clicks` 排序展示直链 `https://guba.eastmoney.com/news,{stock_code},{post_id}.html`。
+3. **雪球深度专栏与管理层原话「投喂归档 + 财报真伪裁决」**
+   - 不对雪球/互动平台做高频强爬；后台支持管理员通过弹窗粘贴 `URL + 标题 + 核心要点` 存入 `settings.governance_watch.custom_notes`（校验仅允许 `https://` / `http://`），并与本机财报原件交叉核验标注裁决意见。
+4. **批量循环子通道单对象容错隔离（防单只 SSL 超时拖垮整组标黄）**
+   - 如 `fetch_fund_cross_profiles()` 需循环拉取多只公募基金多个端点，必须为每只标的独立包裹 `try/except`，并将超时/重试放宽至 `timeout=12, retries=3`；仅当整组全部失败（`not profiles and last_exc`）时才抛出异常标黄，彻底消除晚间偶发 SSL 握手抖动引发的假告警。
+
