@@ -1,7 +1,7 @@
 {
   "name": "stock-profit-monitor-skill",
-  "displayName": "买方个股盈利监控台（A·港·日·美四市场全闭环版 v2.9） & 温润墨绿 UI 套件",
-  "version": "2.9.0",
+  "displayName": "买方个股盈利监控台（A·港·日·美四市场全闭环版 v2.9.1） & 温润墨绿 UI 套件",
+  "version": "2.9.1",
   "description": "个人买方视角的 A 股、港股、日股（TSE Prime）与美股（NASDAQ/NYSE/标普500）盈利、现金流、治理文化、筹码舆情与反乐观错杀监控台构建规范（stock-profit-monitor v2.9：含项目/子公司级 ROIC 校准、全口径净现金与零双重扣减 SOTP、量化企业文化体检与创始人言行对账簿 Say-Do Tracker、四维市场舆情拥挤度与卖方预期差雷达、SEC EDGAR/Form 4 与跨市场宿敌对决），附带温润纸感深墨绿宽幅 UI 设计语言（jiayou-ui-design v1.1）。",
   "author": {
     "name": "hyfg1024-dot & zhizhongxiaonus-sketch",
